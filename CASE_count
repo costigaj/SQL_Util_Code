@@ -1,0 +1,8 @@
+with source AS (
+select
+-- this is a generic count but add conditions for specific counts
+case when order_id NOTNULL then 1 else 0 end AS order_id_count
+from test
+)
+select sum(order_id_count)
+from source
